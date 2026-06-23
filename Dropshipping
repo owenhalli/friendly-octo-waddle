@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fevre Affiliated. — Sydney Streetwear</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#1c1a17;
+    --bg-soft:#242019;
+    --bg-card:#2a251f;
+    --amber:#d4842e;
+    --amber-bright:#e8a455;
+    --green:#5c7349;
+    --purple:#6b5475;
+    --cream:#ede4d3;
+    --cream-dim:#b8ad98;
+    --line: rgba(237,228,211,0.14);
+    --line-strong: rgba(237,228,211,0.26);
+    --maxw: 1180px;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background:var(--bg);
+    color:var(--cream);
+    font-family:'Space Grotesk', sans-serif;
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(237,228,211,0.05) 1px, transparent 0);
+    background-size: 3px 3px;
+    pointer-events:none;
+    z-index:1;
+    opacity:.5;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+  ul{ list-style:none; }
+  img,svg{ display:block; max-width:100%; }
+
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:.72rem;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--amber-bright);
+    margin-bottom:.9rem;
+  }
+
+  h1,h2,h3{
+    font-family:'Anton', sans-serif;
+    text-transform:uppercase;
+    line-height:1.02;
+    letter-spacing:.01em;
+    font-weight:400;
+  }
+
+  h2{ font-size:clamp(2rem, 4.5vw, 3.4rem); }
+
+  .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 1.5rem; }
+
+  section{ position:relative; z-index:2; }
+
+  :focus-visible{ outline:2px solid var(--amber-bright); outline-offset:3px; }
+
+  .btn{
+    display:inline-flex; align-items:center; gap:.5rem;
+    font-family:'JetBrains Mono', monospace;
+    font-size:.82rem; letter-spacing:.06em; text-transform:uppercase;
+    padding:.95rem 1.7rem;
+    border-radius:2px;
+    border:1px solid var(--line-strong);
+    cursor:pointer;
+    transition:transform .15s ease, background .2s ease, border-color .2s ease;
+    white-space:nowrap;
+  }
+  .btn:hover{ transform:translateY(-2px); }
+  .btn-primary{ background:var(--amber); color:#1c1a17; border-color:var(--amber); font-weight:600; }
+  .btn-primary:hover{ background:var(--amber-bright); }
+  .btn-ghost{ background:transparent; color:var(--cream); }
+  .btn-ghost:hover{ border-color:var(--cream); }
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(28,26,23,0.88);
+    backdrop-filter: blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:var(--maxw); margin:0 auto; padding:0 1.5rem;
+    height:70px; display:flex; align-items:center; justify-content:space-between;
+    gap:1rem;
+  }
+  .logo{ display:flex; align-items:center; gap:.6rem; font-family:'Anton',sans-serif; font-size:1.05rem; letter-spacing:.02em; }
+  .logo span{ color:var(--cream-dim); font-family:'JetBrains Mono',monospace; font-size:.62rem; letter-spacing:.1em; display:block; text-transform:uppercase; font-weight:500;}
+  .logo svg{ width:34px; height:34px; flex-shrink:0; }
+
+  .nav-links{ display:flex; gap:2rem; font-size:.85rem; }
+  .nav-links a{ position:relative; padding:.3rem 0; color:var(--cream-dim); transition:color .2s; }
+  .nav-links a:hover{ color:var(--amber-bright); }
+
+  .nav-right{ display:flex; align-items:center; gap:1rem; }
+  .cart-btn{
+    display:flex; align-items:center; gap:.4rem;
+    background:transparent; border:1px solid var(--line-strong); color:var(--cream);
+    padding:.5rem .75rem; border-radius:2px; cursor:pointer; font-family:'JetBrains Mono',monospace; font-size:.78rem;
+  }
+  .cart-btn svg{ width:16px; height:16px; }
+  #cartCount{ color:var(--amber-bright); font-weight:600; }
+
+  .menu-toggle{ display:none; background:none; border:none; color:var(--cream); font-size:1.4rem; cursor:pointer; }
+
+  @media (max-width:780px){
+    .nav-links{
+      position:fixed; top:70px; left:0; right:0;
+      background:var(--bg-soft); border-bottom:1px solid var(--line);
+      flex-direction:column; gap:0; padding:.5rem 1.5rem 1rem;
+      transform:translateY(-110%); transition:transform .25s ease; opacity:0;
+    }
+    .nav-links.open{ transform:translateY(0); opacity:1; }
+    .nav-links a{ padding:.75rem 0; border-bottom:1px solid var(--line); }
+    .menu-toggle{ display:block; }
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:5.5rem 0 4rem;
+    display:flex; align-items:center; gap:3rem;
+    max-width:var(--maxw); margin:0 auto; padding-left:1.5rem; padding-right:1.5rem;
+  }
+  .hero-inner{ flex:1.3; }
+  .hero h1{
+    font-size:clamp(2.6rem, 6.2vw, 5rem);
+    margin-bottom:1.4rem;
+  }
+  .hero h1 .dim{ color:var(--cream-dim); display:block; }
+  .hero h1 .pop{ color:var(--amber); display:block; }
+  .hero-sub{ max-width:480px; color:var(--cream-dim); font-size:1.02rem; margin-bottom:2rem; }
+  .hero-cta{ display:flex; gap:1rem; flex-wrap:wrap; }
+  .hero-stamp{ flex:1; display:flex; justify-content:center; }
+  .hero-stamp svg{ width:min(280px, 100%); height:auto; animation:spin 38s linear infinite; }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+
+  @media (max-width:900px){
+    .hero{ flex-direction:column-reverse; padding-top:3rem; text-align:left; }
+    .hero-stamp svg{ width:170px; }
+  }
+
+  /* ---------- TICKER ---------- */
+  .ticker{
+    background:var(--amber); color:#1c1a17;
+    overflow:hidden; white-space:nowrap;
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+  }
+  .ticker-track{
+    display:inline-flex; gap:2.5rem;
+    animation:scroll 26s linear infinite;
+    padding:.65rem 0;
+    font-family:'JetBrains Mono',monospace; font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; font-weight:500;
+  }
+  .ticker-track span{ display:flex; align-items:center; gap:2.5rem; }
+  @keyframes scroll{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+
+  /* ---------- COUNTDOWN ---------- */
+  .countdown-strip{
+    max-width:var(--maxw); margin:0 auto; padding:3rem 1.5rem;
+    display:flex; align-items:center; justify-content:space-between; gap:2rem; flex-wrap:wrap;
+    border-bottom:1px solid var(--line);
+  }
+  .countdown-strip .eyebrow{ margin-bottom:.3rem; }
+  .countdown-strip h3{ font-size:1.5rem; color:var(--cream); }
+  .countdown{ display:flex; gap:1.6rem; }
+  .countdown div{ text-align:center; }
+  .countdown span{ font-family:'JetBrains Mono',monospace; font-size:1.8rem; font-weight:500; color:var(--amber-bright); display:block; }
+  .countdown label{ font-family:'JetBrains Mono',monospace; font-size:.65rem; letter-spacing:.1em; text-transform:uppercase; color:var(--cream-dim); }
+
+  /* ---------- SECTION HEAD ---------- */
+  .section-head{ max-width:var(--maxw); margin:0 auto; padding:0 1.5rem; margin-bottom:2.6rem; }
+
+  /* ---------- DROP / PRODUCTS ---------- */
+  .drop{ padding:5rem 0; }
+  .product-grid{
+    max-width:var(--maxw); margin:0 auto; padding:0 1.5rem;
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:1.6rem;
+  }
+  @media (max-width:900px){ .product-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:560px){ .product-grid{ grid-template-columns:1fr; } }
+
+  .card{
+    background:var(--bg-card); border:1px solid var(--line);
+    padding:1.6rem; border-radius:3px;
+    display:flex; flex-direction:column; gap:.9rem;
+    position:relative;
+    transition:border-color .2s ease, transform .2s ease;
+    opacity:0; transform:translateY(18px);
+  }
+  .card.in{ opacity:1; transform:translateY(0); transition:opacity .5s ease, transform .5s ease; }
+  .card:hover{ border-color:var(--line-strong); transform:translateY(-4px); }
+  .card-art{ height:150px; display:flex; align-items:center; justify-content:center; }
+  .card-art svg{ height:120px; }
+  .card-badge{
+    position:absolute; top:1rem; right:1rem;
+    font-family:'JetBrains Mono',monospace; font-size:.62rem; letter-spacing:.08em;
+    padding:.25rem .55rem; border:1px solid var(--amber); color:var(--amber-bright); text-transform:uppercase;
+  }
+  .card-tag{ font-family:'JetBrains Mono',monospace; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--cream-dim); }
+  .card h3{ font-size:1.3rem; text-transform:none; font-family:'Space Grotesk',sans-serif; font-weight:700; letter-spacing:0; }
+  .card-row{ display:flex; align-items:center; justify-content:space-between; margin-top:auto; }
+  .card-price{ font-family:'JetBrains Mono',monospace; font-size:1.05rem; color:var(--amber-bright); }
+  .add-btn{
+    font-family:'JetBrains Mono',monospace; font-size:.7rem; letter-spacing:.06em; text-transform:uppercase;
+    background:transparent; border:1px solid var(--line-strong); color:var(--cream);
+    padding:.55rem .9rem; border-radius:2px; cursor:pointer; transition:all .2s ease;
+  }
+  .add-btn:hover{ background:var(--amber); border-color:var(--amber); color:#1c1a17; }
+  .add-btn.added{ background:var(--green); border-color:var(--green); color:var(--cream); }
+
+  /* ---------- STORY ---------- */
+  .story{ padding:5.5rem 0; background:var(--bg-soft); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .story-grid{ max-width:var(--maxw); margin:0 auto; padding:0 1.5rem; display:grid; grid-template-columns:.85fr 1.15fr; gap:3.5rem; align-items:center; }
+  .story-art svg{ width:100%; max-width:340px; }
+  .story-text h2{ margin-bottom:1.3rem; }
+  .story-text p{ color:var(--cream-dim); margin-bottom:1rem; max-width:520px; }
+  .story-text p:last-child{ color:var(--cream); }
+  @media (max-width:860px){ .story-grid{ grid-template-columns:1fr; } .story-art{ order:2; display:flex; justify-content:center; margin-top:1rem; } }
+
+  /* ---------- CREW ---------- */
+  .crew{ padding:5.5rem 0; }
+  .crew-grid{
+    max-width:var(--maxw); margin:0 auto; padding:0 1.5rem;
+    display:grid; grid-template-columns:repeat(5,1fr); gap:1.2rem;
+  }
+  @media (max-width:980px){ .crew-grid{ grid-template-columns:repeat(3,1fr); } }
+  @media (max-width:600px){ .crew-grid{ grid-template-columns:repeat(2,1fr); } }
+
+  .id-card{
+    background:var(--bg-card); border:1px solid var(--line); border-radius:3px;
+    padding:1.3rem 1rem 1.1rem; text-align:center;
+    opacity:0; transform:translateY(18px);
+  }
+  .id-card.in{ opacity:1; transform:translateY(0); transition:opacity .5s ease, transform .5s ease; }
+  .id-avatar{
+    width:58px; height:58px; border-radius:50%; margin:0 auto .9rem;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Anton',sans-serif; font-size:1.1rem; color:#1c1a17;
+    border:1px solid var(--line-strong);
+  }
+  .id-card h4{ font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:.95rem; margin-bottom:.25rem; }
+  .id-role{ font-family:'JetBrains Mono',monospace; font-size:.64rem; letter-spacing:.06em; text-transform:uppercase; color:var(--amber-bright); }
+  .id-divider{ height:1px; background:var(--line); margin:.8rem 0; }
+  .id-num{ font-family:'JetBrains Mono',monospace; font-size:.6rem; color:var(--cream-dim); letter-spacing:.08em; }
+
+  /* ---------- JOIN ---------- */
+  .join{ padding:5.5rem 0; background:var(--bg-soft); border-top:1px solid var(--line); }
+  .join-card{ max-width:600px; margin:0 auto; padding:0 1.5rem; text-align:center; }
+  .join-card h2{ margin-bottom:1rem; }
+  .join-card p{ color:var(--cream-dim); margin-bottom:2rem; }
+  #joinForm{ display:flex; gap:.7rem; flex-wrap:wrap; justify-content:center; }
+  #joinForm input{
+    flex:1; min-width:220px;
+    background:var(--bg); border:1px solid var(--line-strong); color:var(--cream);
+    padding:.95rem 1.1rem; border-radius:2px; font-family:'Space Grotesk',sans-serif; font-size:.95rem;
+  }
+  #joinForm input::placeholder{ color:var(--cream-dim); }
+  #joinForm button{
+    font-family:'JetBrains Mono',monospace; font-size:.8rem; letter-spacing:.06em; text-transform:uppercase;
+    background:var(--amber); color:#1c1a17; border:none; padding:.95rem 1.5rem; border-radius:2px; cursor:pointer; font-weight:600;
+  }
+  #joinForm button:hover{ background:var(--amber-bright); }
+  .join-note{ margin-top:1rem; font-family:'JetBrains Mono',monospace; font-size:.8rem; color:var(--green); min-height:1.2rem; }
+  .ig-link{ display:inline-block; margin-top:1.6rem; font-family:'JetBrains Mono',monospace; font-size:.82rem; color:var(--cream-dim); border-bottom:1px solid transparent; }
+  .ig-link:hover{ color:var(--amber-bright); border-color:var(--amber-bright); }
+
+  /* ---------- FOOTER ---------- */
+  .footer{ position:relative; padding:4.5rem 0 2rem; overflow:hidden; }
+  .footer-watermark{ position:absolute; right:-40px; bottom:-60px; opacity:.05; width:340px; pointer-events:none; }
+  .footer-grid{
+    max-width:var(--maxw); margin:0 auto; padding:0 1.5rem;
+    display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:2rem;
+    position:relative; z-index:2;
+  }
+  .footer-brand{ font-family:'Anton',sans-serif; font-size:1rem; }
+  .footer-brand p{ font-family:'JetBrains Mono',monospace; font-size:.72rem; color:var(--cream-dim); margin-top:.6rem; text-transform:uppercase; letter-spacing:.05em; }
+  .footer-col h4{ font-family:'JetBrains Mono',monospace; font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; color:var(--cream-dim); margin-bottom:.9rem; font-weight:500; }
+  .footer-col a{ display:block; font-size:.88rem; color:var(--cream); margin-bottom:.6rem; opacity:.85; }
+  .footer-col a:hover{ color:var(--amber-bright); }
+  .footer-bottom{
+    max-width:var(--maxw); margin:3rem auto 0; padding:1.4rem 1.5rem 0; border-top:1px solid var(--line);
+    font-family:'JetBrains Mono',monospace; font-size:.7rem; color:var(--cream-dim); letter-spacing:.04em;
+    display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; position:relative; z-index:2;
+  }
+  @media (max-width:780px){ .footer-grid{ grid-template-columns:1fr 1fr; } }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="#top">
+      <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="20" r="18.5" stroke="#d4842e" stroke-width="1.2"/>
+        <path d="M20 13c-3 1-5 4-5 7.5 0 1.5.5 2.8 1.4 3.8L13.5 27" stroke="#ede4d3" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+        <path d="M20 13c3 1 5 4 5 7.5 0 1.5-.5 2.8-1.4 3.8l2.9 2.7" stroke="#ede4d3" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+        <ellipse cx="20" cy="20.5" rx="2.3" ry="4.2" stroke="#ede4d3" stroke-width="1.1" fill="none"/>
+      </svg>
+      CICADA<span>Supply Co. — Sydney</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#drop">Drop</a>
+      <a href="#story">Story</a>
+      <a href="#crew">Crew</a>
+      <a href="#join">Join</a>
+    </nav>
+    <div class="nav-right">
+      <button class="cart-btn" id="cartBtn" aria-label="Cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 4h2l2.6 12.6a2 2 0 002 1.6h8.8a2 2 0 002-1.6L21 8H6"/><circle cx="9" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>
+        <span id="cartCount">0</span>
+      </button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Sydney Streetwear · Direct to Door</p>
+      <h1>
+        <span class="dim">Seventeen years quiet.</span>
+        <span class="pop">Three minutes loud.</span>
+      </h1>
+      <p class="hero-sub">Cicada Supply Co. is a streetwear label run by a five-person Sydney crew. No warehouse, no middleman markup — every tee and short ships straight from the drop to your door.</p>
+      <div class="hero-cta">
+        <a href="#drop" class="btn btn-primary">Shop Drop 002</a>
+        <a href="#join" class="btn btn-ghost">Get drop alerts</a>
+      </div>
+    </div>
+    <div class="hero-stamp">
+      <svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <path id="circlePathHero" d="M 110,110 m -85,0 a 85,85 0 1,1 170,0 a 85,85 0 1,1 -170,0"/>
+        </defs>
+        <circle cx="110" cy="110" r="106" fill="none" stroke="#d4842e" stroke-width="1"/>
+        <circle cx="110" cy="110" r="85" fill="none" stroke="#ede4d3" stroke-width="1" stroke-dasharray="2 5" opacity=".5"/>
+        <text font-family="JetBrains Mono, monospace" font-size="10.5" letter-spacing="3" fill="#ede4d3">
+          <textPath href="#circlePathHero">CICADA SUPPLY CO · SYDNEY AUSTRALIA · DROP 002 ·</textPath>
+        </text>
+        <g transform="translate(110,113)">
+          <path d="M0 -22c-9 3-15 12-15 22 0 4.5 1.5 8.4 4.2 11.4L-13 23" stroke="#d4842e" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M0 -22c9 3 15 12 15 22 0 4.5-1.5 8.4-4.2 11.4L23 23" stroke="#d4842e" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <ellipse cx="0" cy="1" rx="7" ry="13" stroke="#ede4d3" stroke-width="2" fill="none"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>FREE SHIPPING SYDNEY METRO ✦ DROP 002 LIVE NOW ✦ DESIGNED IN SYDNEY ✦ SHIPPED ACROSS AUSTRALIA ✦</span>
+      <span>FREE SHIPPING SYDNEY METRO ✦ DROP 002 LIVE NOW ✦ DESIGNED IN SYDNEY ✦ SHIPPED ACROSS AUSTRALIA ✦</span>
+    </div>
+  </div>
+
+  <div class="countdown-strip">
+    <div>
+      <p class="eyebrow">Next Drop — 003</p>
+      <h3>Restock + two new cuts</h3>
+    </div>
+    <div class="countdown" id="countdown">
+      <div><span id="cd-d">00</span><label>days</label></div>
+      <div><span id="cd-h">00</span><label>hrs</label></div>
+      <div><span id="cd-m">00</span><label>min</label></div>
+      <div><span id="cd-s">00</span><label>sec</label></div>
+    </div>
+  </div>
+
+  <section class="drop" id="drop">
+    <div class="section-head">
+      <p class="eyebrow">Drop 002 — Winter '26</p>
+      <h2>Live Now</h2>
+    </div>
+    <div class="product-grid" id="productGrid"></div>
+  </section>
+
+  <section class="story" id="story">
+    <div class="story-grid">
+      <div class="story-art">
+        <svg viewBox="0 0 300 320" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="150" cy="180" rx="46" ry="85" stroke="#5c7349" stroke-width="2" fill="none" opacity=".5"/>
+          <path d="M150 95c-4 0-8 3-8 9v10" stroke="#5c7349" stroke-width="2" opacity=".5"/>
+          <g transform="translate(150,140)">
+            <path d="M0 -50c-22 7-36 28-36 52 0 10 3.5 19 9.8 26.4L-30 58" stroke="#ede4d3" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            <path d="M0 -50c22 7 36 28 36 52 0 10-3.5 19-9.8 26.4L30 58" stroke="#ede4d3" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            <ellipse cx="0" cy="4" rx="16" ry="30" stroke="#d4842e" stroke-width="2.4" fill="none"/>
+            <line x1="-10" y1="-6" x2="-22" y2="-2" stroke="#ede4d3" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="10" y1="-6" x2="22" y2="-2" stroke="#ede4d3" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="-10" y1="14" x2="-24" y2="20" stroke="#ede4d3" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="10" y1="14" x2="24" y2="20" stroke="#ede4d3" stroke-width="1.6" stroke-linecap="round"/>
+          </g>
+          <text x="150" y="300" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="2" fill="#b8ad98">SHED THE OLD SHELL</text>
+        </svg>
+      </div>
+      <div class="story-text">
+        <p class="eyebrow">The Name</p>
+        <h2>Built underground for years.<br>Heard for a season.</h2>
+        <p>A cicada spends most of its life out of sight, then breaks out all at once and the whole street hears it. That's the brand, basically — five of us from around Sydney, putting in the quiet work on patterns, fabric and freight before anything goes live.</p>
+        <p>Every drop is small on purpose. We design it, we source it, we ship it — straight from the supplier to your door, no warehouse sitting on stock in between.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="crew" id="crew">
+    <div class="section-head">
+      <p class="eyebrow">Who's Shipping This</p>
+      <h2>The Crew</h2>
+    </div>
+    <div class="crew-grid" id="crewGrid"></div>
+  </section>
+
+  <section class="join" id="join">
+    <div class="join-card">
+      <p class="eyebrow">Join The Swarm</p>
+      <h2>Get next drop first.</h2>
+      <p>No spam, just a heads-up before Drop 003 sells out — plus first call on restocks.</p>
+      <form id="joinForm">
+        <input type="email" id="joinEmail" placeholder="you@email.com" required>
+        <button type="submit">Notify me</button>
+      </form>
+      <p class="join-note" id="joinNote"></p>
+      <a class="ig-link" href="#" id="igLink">@cicadasupplyco on Instagram →</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <svg class="footer-watermark" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+    <defs><path id="circlePathFoot" d="M 110,110 m -85,0 a 85,85 0 1,1 170,0 a 85,85 0 1,1 -170,0"/></defs>
+    <circle cx="110" cy="110" r="106" fill="none" stroke="#ede4d3" stroke-width="1"/>
+    <text font-family="JetBrains Mono, monospace" font-size="10.5" letter-spacing="3" fill="#ede4d3">
+      <textPath href="#circlePathFoot">CICADA SUPPLY CO · SYDNEY AUSTRALIA ·</textPath>
+    </text>
+  </svg>
+  <div class="footer-grid">
+    <div class="footer-brand">CICADA SUPPLY CO.<p>Shipped from Sydney, NSW</p></div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <a href="#drop">Tees</a>
+      <a href="#drop">Shorts</a>
+      <a href="#drop">Drop 002</a>
+    </div>
+    <div class="footer-col">
+      <h4>Brand</h4>
+      <a href="#story">Our story</a>
+      <a href="#crew">The crew</a>
+    </div>
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <a href="#" id="igLink2">Instagram</a>
+      <a href="mailto:hello@cicadasupply.co">Email us</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Cicada Supply Co. · Sydney, Australia</p>
+    <p>Placeholder brand built for demo purposes</p>
+  </div>
+</footer>
+
+<script>
+  // ---- Mobile nav ----
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', open);
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // ---- Product data ----
+  const TEE_ICON = (color) => `
+    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M35 12L20 22v14l10-4v44h40V32l10 4V22L65 12c-2 6-9 9-15 9s-13-3-15-9z"
+        stroke="${color}" stroke-width="2.2" stroke-linejoin="round"/>
+    </svg>`;
+  const SHORTS_ICON = (color) => `
+    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M22 18h56l3 24-13 2-4-14-2 46h-14l-3-40-3 40H28L26 30l-13-2 3-24z"
+        stroke="${color}" stroke-width="2.2" stroke-linejoin="round"/>
+    </svg>`;
+
+  const products = [
+    { name:'Underground Tee', tag:'Tee · Heavyweight', price:59, icon:TEE_ICON, color:'#d4842e' },
+    { name:'Shellshock Tee', tag:'Tee · Graphic', price:65, icon:TEE_ICON, color:'#ede4d3', badge:'New' },
+    { name:'Static Tee', tag:'Tee · Long Sleeve', price:72, icon:TEE_ICON, color:'#6b5475' },
+    { name:'Molt Cargo Shorts', tag:'Shorts · Cargo', price:89, icon:SHORTS_ICON, color:'#5c7349', badge:'Limited' },
+    { name:'Swarm Mesh Shorts', tag:'Shorts · Mesh', price:69, icon:SHORTS_ICON, color:'#ede4d3' },
+    { name:'Dusk Track Shorts', tag:'Shorts · Track', price:75, icon:SHORTS_ICON, color:'#d4842e' },
+  ];
+
+  const grid = document.getElementById('productGrid');
+  grid.innerHTML = products.map((p,i) => `
+    <div class="card" data-i="${i}">
+      ${p.badge ? `<span class="card-badge">${p.badge}</span>` : ''}
+      <div class="card-art">${p.icon(p.color)}</div>
+      <p class="card-tag">${p.tag}</p>
+      <h3>${p.name}</h3>
+      <div class="card-row">
+        <span class="card-price">$${p.price.toFixed(2)} AUD</span>
+        <button class="add-btn" data-name="${p.name}">Add to cart</button>
+      </div>
+    </div>
+  `).join('');
+
+  // ---- Cart ----
+  let cartCount = 0;
+  const cartCountEl = document.getElementById('cartCount');
+  grid.addEventListener('click', (e) => {
+    const btn = e.target.closest('.add-btn');
+    if (!btn) return;
+    cartCount++;
+    cartCountEl.textContent = cartCount;
+    btn.textContent = 'Added ✓';
+    btn.classList.add('added');
+    setTimeout(() => { btn.textContent = 'Add to cart'; btn.classList.remove('added'); }, 1400);
+  });
+
+  // ---- Crew ----
+  const crew = [
+    { name:'Jack Le Fevre', role:'Co-Founder', num:'CREW-01' },
+    { name:'Marco Dibiasi', role:'Co-Founder', num:'CREW-02' },
+    { name:'Owen Halliday', role:'Operations', num:'CREW-03' },
+    { name:'Tyler Susi', role:'Design Lead', num:'CREW-04' },
+    { name:'Myles Sumargo', role:'Designer', num:'CREW-05' },
+  ];
+  const colors = ['#d4842e','#5c7349','#6b5475','#d4842e','#5c7349'];
+  const crewGrid = document.getElementById('crewGrid');
+  crewGrid.innerHTML = crew.map((c,i) => {
+    const initials = c.name.split(' ').map(w => w[0]).join('');
+    return `
+    <div class="id-card">
+      <div class="id-avatar" style="background:${colors[i]}">${initials}</div>
+      <h4>${c.name}</h4>
+      <p class="id-role">${c.role}</p>
+      <div class="id-divider"></div>
+      <p class="id-num">${c.num} · SYD</p>
+    </div>`;
+  }).join('');
+
+  // ---- Scroll reveal ----
+  const revealEls = document.querySelectorAll('.card, .id-card');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting){
+        entry.target.classList.add('in');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // ---- Countdown ----
+  const dropDate = new Date('2026-07-18T09:00:00+10:00').getTime();
+  function tick(){
+    const now = Date.now();
+    let diff = Math.max(0, dropDate - now);
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    document.getElementById('cd-d').textContent = String(d).padStart(2,'0');
+    document.getElementById('cd-h').textContent = String(h).padStart(2,'0');
+    document.getElementById('cd-m').textContent = String(m).padStart(2,'0');
+    document.getElementById('cd-s').textContent = String(s).padStart(2,'0');
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  // ---- Join form ----
+  const joinForm = document.getElementById('joinForm');
+  const joinNote = document.getElementById('joinNote');
+  joinForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = document.getElementById('joinEmail').value;
+    joinNote.textContent = `You're on the list — we'll email ${email} before Drop 003.`;
+    joinForm.reset();
+  });
+
+  // ---- Instagram placeholder links ----
+  ['igLink','igLink2'].forEach(id => {
+    document.getElementById(id).addEventListener('click', (e) => {
+      e.preventDefault();
+      alert('Swap this link for your real Instagram handle once the account is set up.');
+    });
+  });
+</script>
+
+</body>
+</html>
